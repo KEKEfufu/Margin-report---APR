@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Margin Report - Feb 2026</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f8f8f8;
+        margin: 0;
+        padding: 40px;
+    }
+
+    .slide {
+        display: none; /* hide all slides */
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        text-align: center;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+    }
+
+    .slide.active {
+        display: block;
+        opacity: 1;
+    }
+
+    img {
+        width: 250px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+    }
+
+    /* Navigation Buttons */
+    .nav-buttons {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    button {
+        background: #6d2a6a;
+        color: white;
+        border: none;
+        padding: 12px 22px;
+        font-size: 16px;
+        border-radius: 6px;
+        margin: 0 10px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    button:hover {
+        background: #521e52;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active">
+    <img src="company logo.png" class="logo" alt="APR Beauty Group Logo">
+    <h1>Margin Report – Feb 2026</h1>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+    <h2>Agenda</h2>
+    <img src="1.png" alt="Agenda Visual">
+    <p><strong>Margin Report</strong></p>
+    <p>Comparing By Month in 2026</p>
+    <p>Unit Cost Analysis</p>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+    <h2>Margin Report by Client</h2>
+    <img src="2.jpg" alt="Margin Report by Client">
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+    <h2>Thank you!</h2>
+    <img src="3.jpg" alt="Thank You Visual">
+</div>
+
+<!-- Navigation Buttons -->
+<div class="nav-buttons">
+    <button onclick="prevSlide()">Previous</button>
+    <button onclick="nextSlide()">Next</button>
+</div>
+
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(n) {
+    slides.forEach(slide => slide.classList.remove("active"));
+    slides[n].classList.add("active");
+}
+
+function nextSlide() {
+    slideIndex = (slideIndex + 1) % slides.length;
+    showSlide(slideIndex);
+}
+
+function prevSlide() {
+    slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+    showSlide(slideIndex);
+}
+</script>
+
+</body>
+</html>
