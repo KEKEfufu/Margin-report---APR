@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Margin Report - Feb 2026</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+            margin: 0;
+            padding: 40px;
+        }
+
+        /* --- Slide container --- */
+        .slide {
+            display: none; 
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .slide.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Images */
+        img {
+            max-width: 260px;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Navigation buttons */
+        .nav-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        button {
+            background: #6d2a6a;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            font-size: 16px;
+            border-radius: 6px;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background: #521e52;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Slide 2 layout */
+        .flex-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .right-area {
+            text-align: left;
+            max-width: 400px;
+        }
+
+        .right-area ul {
+            padding-left: 20px;
+        }
+
+        .right-area ul li {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1 -->
+    <div class="slide active slide-1">
+        company logo.png
+        <h1>Margin Report – Feb 2026</h1>
+		<img 
+       	     	src="https://aprbeauty-my.sharepoint.com/personal/vivianf_aprbeauty_com/Documents/Desktop/Company%20image/company%20logo.png"
+      	     	alt="Company Logo"
+   		>
+
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide slide-2">
+        <h2>Agenda</h2>
+
+        <div class="flex-container">
+
+            <!-- LEFT side: Slide 2 image -->
+            <div class="left-area">
+                <img 
+       	     	src="https://aprbeauty-my.sharepoint.com/personal/vivianf_aprbeauty_com/Documents/Desktop/Company%20image/slice%202.png"
+      	     	alt="Agenda Image"
+   		>
+
+            </div>
+
+            <!-- RIGHT side: Text -->
+            <div class="right-area">
+                <ul>
+                    <li>Margin Report</li>
+                    <li>Comparing By Month in 2026</li>
+                    <li>Unit Cost Analysis</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide slide-3">
+        <h2>Margin Report by Client</h2>
+
+        <img 
+       	     	src="https://aprbeauty-my.sharepoint.com/personal/vivianf_aprbeauty_com/Documents/Desktop/Company%20image/Slice-3.jpg"
+      	     	alt="Margin Report by Client Chart"
+   	>
+
+
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide slide-4">
+        <h2>Thank you!</h2>
+
+        <img 
+       	     	src="https://aprbeauty-my.sharepoint.com/personal/vivianf_aprbeauty_com/Documents/Desktop/Company%20image/slice-4.jpg"
+      	     	alt="Thank you"
+   	>
+
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+        <button onclick="prevSlide()">Previous</button>
+        <button onclick="nextSlide()">Next</button>
+    </div>
+
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+
+        function showSlide(n) {
+            slideIndex = (n + slides.length) % slides.length;
+            slides.forEach(slide => slide.classList.remove("active"));
+            slides[slideIndex].classList.add("active");
+        }
+
+        function nextSlide() {
+            showSlide(slideIndex + 1);
+        }
+
+        function prevSlide() {
+            showSlide(slideIndex - 1);
+        }
+    </script>
+
+</body>
+</html>
